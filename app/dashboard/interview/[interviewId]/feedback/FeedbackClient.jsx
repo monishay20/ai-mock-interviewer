@@ -11,7 +11,7 @@ import { ChevronsUpDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
 
-export default function FeedbackClient({ feedbackList }) {
+export default function FeedbackClient({ feedbackList = [] }) {
   const [list, setList] = useState([]);
   const router = useRouter();
 
@@ -23,7 +23,7 @@ export default function FeedbackClient({ feedbackList }) {
   return (
     <div>
 
-      {feedbackList?.Length==0?
+      {feedbackList?.length === 0 ?
         <h2 className="font-bold text-xl text-gray-500">No Interview Feedback Record Found</h2>
         :
       <>
@@ -59,55 +59,3 @@ export default function FeedbackClient({ feedbackList }) {
   );
 }
 
-
-
-// "use client";
-
-// import React, { useEffect } from "react";
-// import {
-//   Accordion,
-//   AccordionContent,
-//   AccordionItem,
-//   AccordionTrigger,
-// } from "@/components/ui/accordion";
-
-// export default function FeedbackClient({ feedbackList }) {
-
-//   useEffect(() => {
-//     console.log("Feedback length:", feedbackList?.length);
-//     console.log("Feedback Data:", feedbackList);
-//   }, [feedbackList]);
-
-//   return (
-//     <div>
-//       <h2 className="text-3xl font-bold text-green-500">Congratulations!</h2>
-//       <h2 className="font-bold text-2xl">Here is your interview feedback</h2>
-//       <h2 className="text-primary font-lg my-3">
-//         Your overall interview rating: <strong>7/10</strong>
-//       </h2>
-
-//       <h2 className="text-sm text-gray-900 mb-4">
-//         Below are your interview questions, your answers and feedback.
-//       </h2>
-
-//       <Accordion type="multiple" className="w-full">
-//         {feedbackList?.map((item, index) => (
-//           <AccordionItem key={index} value={`item-${index}`}>
-//             <AccordionTrigger>
-//               {item.question}
-//             </AccordionTrigger>
-
-//             <AccordionContent>
-//               <p className="text-sm text-gray-700">
-//                 <strong>Your Answer:</strong> {item.userAnswer}
-//               </p>
-//               <p className="text-sm text-green-700 mt-2">
-//                 <strong>Feedback:</strong> {item.feedback}
-//               </p>
-//             </AccordionContent>
-//           </AccordionItem>
-//         ))}
-//       </Accordion>
-//     </div>
-//   );
-// }
