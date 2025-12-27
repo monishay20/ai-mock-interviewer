@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { getInterviewDetails } from "@/app/actions/getInterviewDetails";
 import Webcam from "react-webcam";
 import { Lightbulb, WebcamIcon } from "lucide-react";
@@ -10,23 +10,28 @@ function Interview({ params }) {
   const [interviewData, setInterviewData] = useState([]);
   const [webCamEnabled,setWebCamEnabled] = useState(false); 
 
-  useEffect(() => {
-    console.log("Interview ID:", params.interviewId);
-    GetInterviewDetails();
-  }, []);
+  // useEffect(() => {
+  //   console.log("Interview ID:", params.interviewId);
+  //   GetInterviewDetails();
+  // }, []);
 
   /**
    * use to get Interview Details by MockId/Interview Id
    */
-  const GetInterviewDetails = async () => {
-    const result = await getInterviewDetails(params.interviewId);
-    console.log("Fetched data:", result);
-    setInterviewData(result[0]);
-  };
+  const GetInterviewDetails = useCallback(async () => {
+  const result = await getInterviewDetails(params.interviewId);
+  setInterviewData(result[0]);
+}, [params.interviewId]);
+
+useEffect(() => {
+  console.log("Interview ID:", params.interviewId);
+  GetInterviewDetails();
+}, [GetInterviewDetails, params.interviewId]);
+
 
   return (
     <div className="flex flex-col">
-      <h1 className="font-bold text-2xl text-white">Let's Get Started</h1>
+      <h1 className="font-bold text-2xl text-white">Let&apos;s Get Started</h1>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10 text-white">
 
         <div className="flex flex-col my-5 gap-5">

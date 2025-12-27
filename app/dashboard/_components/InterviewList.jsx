@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import { useUser } from "@clerk/nextjs";
 import { getInterviewList } from "@/app/actions/getInterviewList";
 import InterviewItemCard from "./InterviewItemCard";
@@ -9,18 +9,16 @@ function InterviewList() {
   const { user } = useUser();
   const [interviewList, setInterviewList] = useState([]);
 
-  useEffect(() => {
-    if (user?.primaryEmailAddress?.emailAddress) {
-      loadInterviews();
-    }
-  }, [user]);
+ const loadInterviews = useCallback(async () => {
+  if (!user?.primaryEmailAddress?.emailAddress) return;
+  const data = await getInterviewList(user.primaryEmailAddress.emailAddress);
+  setInterviewList(data);
+}, [user]);
 
-  const loadInterviews = async () => {
-    const data = await getInterviewList(
-      user.primaryEmailAddress.emailAddress
-    );
-    setInterviewList(data);
-  };
+useEffect(() => {
+  loadInterviews();
+}, [loadInterviews]);
+
 
   return (
     <div>

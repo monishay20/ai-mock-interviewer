@@ -1,7 +1,7 @@
 
 "use client";
 import { getInterviewDetails } from "@/app/actions/getInterviewDetails";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
 import QuestionsSection from "./_components/QuestionsSection";
 import RecordAnswerSection from "./_components/RecordAnswerSection";
@@ -14,47 +14,50 @@ function StartInterview({ params }) {
   const [loading, setLoading] = useState(true);
   const [activeQuestionIndex,setActiveQuestionIndex] = useState(0);
 
-  useEffect(() => {
-    if (params?.interviewId) {
-      fetchInterviewDetails();
-    }
-  }, [params?.interviewId]);
-
   /**
    * Fetch Interview Details by Interview ID
    */
-  const fetchInterviewDetails = async () => {
-    try {
-      const result = await getInterviewDetails(params.interviewId);
-      console.log("Fetched data:", result);
+ const fetchInterviewDetails = useCallback(async () => {
+  try {
+    const result = await getInterviewDetails(params.interviewId);
+    console.log("Fetched data:", result);
 
-      if (result && result.length > 0) {
-        const data = result[0];
-        setInterviewData(data);
-        if (data.jsonMockResp) {
-    try {
-    // Clean any leftover ```json or ``` fences
-    const cleanedResp = data.jsonMockResp.replace(/```json|```/g, "").trim();
+    if (result && result.length > 0) {
+      const data = result[0];
+      setInterviewData(data);
 
-    console.log("Cleaned Mock JSON:", cleanedResp);
-    const parsedResp = JSON.parse(cleanedResp);
-    console.log("Parsed Mock Response:", parsedResp);
+      if (data.jsonMockResp) {
+        try {
+          // Clean any leftover ```json or ``` fences
+          const cleanedResp = data.jsonMockResp.replace(/```json|```/g, "").trim();
 
-    setMockInterviewQuestions(parsedResp);
-  } catch (err) {
-    console.error("Error parsing cleaned JSON mock response:", err);
-  }
-}
+          console.log("Cleaned Mock JSON:", cleanedResp);
+          const parsedResp = JSON.parse(cleanedResp);
+          console.log("Parsed Mock Response:", parsedResp);
 
-      } else {
-        console.warn("No interview data found for ID:", params.interviewId);
+          setMockInterviewQuestions(parsedResp);
+        } catch (err) {
+          console.error("Error parsing cleaned JSON mock response:", err);
+        }
       }
-    } catch (error) {
-      console.error("Error fetching interview details:", error);
-    } finally {
-      setLoading(false);
+
+    } else {
+      console.warn("No interview data found for ID:", params.interviewId);
     }
-  };
+  } catch (error) {
+    console.error("Error fetching interview details:", error);
+  } finally {
+    setLoading(false);
+  }
+}, [params.interviewId]);
+
+
+ useEffect(() => {
+    if (params?.interviewId) {
+      fetchInterviewDetails();
+    }
+  }, [fetchInterviewDetails]);
+
 
   if (loading) {
     return (

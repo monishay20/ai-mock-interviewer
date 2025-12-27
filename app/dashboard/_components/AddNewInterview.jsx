@@ -148,7 +148,7 @@ export default function AddNewInterview() {
               <Button type='submit' as="button" disabled={loading}>
                  {loading ?
                  <>
-                  <LoaderCircle className='animate-spin'/> "Generating..." 
+                  <LoaderCircle className='animate-spin'/> &quot;Generating...&quot; 
                 </>: "Start Interview"}
               </Button>
             </div>
