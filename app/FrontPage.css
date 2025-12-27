@@ -1,0 +1,18 @@
+body {
+  margin: 0;
+}
+
+.hero {
+  min-height: 100vh;
+  background-image: url("https://t3.ftcdn.net/jpg/07/91/42/62/360_F_791426248_vtulhHo6DfZxGFYvdm5pocx4YCOLgO7z.jpg");
+  background-size: cover;      /* image covers full screen */
+  background-position: center;  /* keeps it centered */
+  background-repeat: no-repeat;
+  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 40px;
+  font-weight: bold;
+  color: #2563eb; /* blue */
+}

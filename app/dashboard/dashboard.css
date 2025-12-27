@@ -1,0 +1,24 @@
+
+.dashboardBackground {
+  background-image: url('https://plus.unsplash.com/premium_photo-1673515243072-7507c751a05c?auto=format&fit=crop&q=80');
+  background-size: cover;
+  background-position: center;
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.65),
+    rgba(0,0,0,0.6)
+  );
+  z-index: 0;
+}
+
+
+
+
