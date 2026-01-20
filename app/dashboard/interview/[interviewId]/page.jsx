@@ -1,13 +1,18 @@
 "use client";
 import React, { useCallback, useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import { getInterviewDetails } from "@/app/actions/getInterviewDetails";
-import Webcam from "react-webcam";
+// import Webcam from "react-webcam";
 import { Lightbulb, WebcamIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
+const Webcam = dynamic(() => import("react-webcam"), {
+  ssr: false,
+});
+
 function Interview({ params }) {
-  const [interviewData, setInterviewData] = useState([]);
+  const [interviewData, setInterviewData] = useState(null);
   const [webCamEnabled,setWebCamEnabled] = useState(false); 
 
   // useEffect(() => {
