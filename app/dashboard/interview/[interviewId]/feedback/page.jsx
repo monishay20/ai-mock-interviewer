@@ -15,3 +15,4 @@ export default async function FeedbackPage({ params }) {
   return <FeedbackClient feedbackList={result} />;
 }
 
+export const revalidate = 0; 
